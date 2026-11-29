@@ -514,7 +514,7 @@ export function About() {
         <div>
           <SectionHead eyebrow="О компании" title="Работаем с бизнесом с 1993 года" />
           <p className="mt-6 text-muted-foreground">
-            «Ранг» много лет работает с коммерческой недвижимостью и предоставляет помещения для
+            РАНГ много лет работает с коммерческой недвижимостью и предоставляет помещения для
             разных направлений бизнеса: офисы, склады и комбинированные помещения. Мы знаем свои
             объекты и помогаем подобрать площадь под реальные задачи арендатора.
           </p>
@@ -524,7 +524,7 @@ export function About() {
               <p className="mt-2 text-sm text-muted-foreground">год начала работы компании</p>
             </div>
             <div className="bg-background p-6">
-              <p className="font-display text-4xl font-bold text-primary">4 объекта</p>
+              <p className="font-display text-4xl font-bold text-primary">Более 60 объектов</p>
               <p className="mt-2 text-sm text-muted-foreground">
                 коммерческой недвижимости в Казани
               </p>
@@ -544,27 +544,22 @@ export function About() {
 
 /* 14. Как арендовать */
 const STEPS = [
-  { n: "01", title: "Выберите помещение", text: "Посмотрите доступные варианты и характеристики." },
-  { n: "02", title: "Запишитесь на просмотр", text: "Оставьте заявку на удобное время." },
-  {
-    n: "03",
-    title: "Обсудите условия",
-    text: "Сотрудник компании ответит на вопросы и согласует детали.",
-  },
-  { n: "04", title: "Заключите договор", text: "После согласования условий оформляется аренда." },
+  { n: "01", title: "Выберите помещение" },
+  { n: "02", title: "Запишитесь на просмотр" },
+  { n: "03", title: "Обсудите условия" },
+  { n: "04", title: "Заключите договор" },
 ];
 
 export function HowTo() {
   return (
     <section className="bg-surface py-20 lg:py-28">
       <div className="container-rang">
-        <SectionHead eyebrow="Процесс" title="Как арендовать помещение" />
+        <SectionHead title="Как арендовать помещение: простой путь от заявки до ключей" />
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s) => (
             <div key={s.n} className="border-t border-border pt-6">
               <p className="font-display text-3xl font-bold text-accent">{s.n}</p>
               <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
             </div>
           ))}
         </div>
