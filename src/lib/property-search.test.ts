@@ -3,15 +3,14 @@ import { INITIAL_PROPERTY_FILTERS } from "@/data/rang";
 import { propertyCatalogUrl, propertyFiltersFromSearch } from "./property-search";
 
 describe("home property search", () => {
-  it("passes every selected home filter to the catalog, including status", () => {
+  it.each(["Свободно", "Скоро освободится"])("passes home filters with status %s and no cost to the catalog", (status) => {
     const url = propertyCatalogUrl({
       ...INITIAL_PROPERTY_FILTERS,
       type: "Склад",
       areaFrom: "100",
       areaTo: "500",
       object: "tolbuhina-19",
-      cost: "up-to-1000",
-      status: "Скоро освободится",
+      status,
     });
     const search = new URL(url, "https://rangpro.ru").searchParams;
     expect(Object.fromEntries(search)).toEqual({
@@ -19,8 +18,7 @@ describe("home property search", () => {
       areaFrom: "100",
       areaTo: "500",
       object: "tolbuhina-19",
-      cost: "up-to-1000",
-      status: "Скоро освободится",
+      status,
     });
   });
 

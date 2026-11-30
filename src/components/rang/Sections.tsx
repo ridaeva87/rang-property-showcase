@@ -105,7 +105,7 @@ export function FreePremises({
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHead
           title="Свободные помещения"
-          subtitle="Доступные для аренды прямо сейчас."
+          subtitle="Доступные для аренды"
         />
         <a
           href="/properties"

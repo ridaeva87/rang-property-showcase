@@ -1,10 +1,12 @@
 import heroImage from "@/assets/hero-property.jpg";
 import {
-  PROPERTY_STATUSES,
   formatObjectFilterLabel,
   type PropertyFilters,
   type PropertyObject,
+  type PropertyStatus,
 } from "@/data/rang";
+
+const HOME_PROPERTY_STATUSES = ["Свободно", "Скоро освободится"] as const satisfies readonly PropertyStatus[];
 
 export function Hero({
   filters,
@@ -57,7 +59,7 @@ export function Hero({
               e.preventDefault();
               onSearch();
             }}
-            className="grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1.25fr_1.2fr_1fr_1fr] xl:items-end"
+            className="grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1.25fr_1.2fr_1fr] xl:items-end"
           >
             <Field label="Тип помещения">
               <select
@@ -111,18 +113,6 @@ export function Hero({
               </select>
             </Field>
 
-            <Field label="Стоимость">
-              <select
-                value={filters.cost}
-                onChange={(e) => update("cost", e.target.value as PropertyFilters["cost"])}
-                className="h-12 w-full border border-input bg-background px-3 text-sm text-foreground outline-none focus:border-accent"
-              >
-                <option value="all">Любая стоимость</option>
-                <option value="up-to-1000">До 1 000 ₽/м²</option>
-                <option value="not-specified">Стоимость не указана</option>
-              </select>
-            </Field>
-
             <Field label="Статус">
               <select
                 value={filters.status}
@@ -130,7 +120,7 @@ export function Hero({
                 className="h-12 w-full border border-input bg-background px-3 text-sm text-foreground outline-none focus:border-accent"
               >
                 <option value="">Все статусы</option>
-                {PROPERTY_STATUSES.map((status) => (
+                {HOME_PROPERTY_STATUSES.map((status) => (
                   <option key={status} value={status}>
                     {status}
                   </option>
@@ -138,7 +128,7 @@ export function Hero({
               </select>
             </Field>
 
-            <div className="flex flex-col gap-3 md:col-span-2 sm:flex-row xl:col-span-5">
+            <div className="flex flex-col gap-3 md:col-span-2 sm:flex-row xl:col-span-4">
               <button
                 type="submit"
                 className="h-12 bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent"
