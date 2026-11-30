@@ -575,7 +575,7 @@ export function Faq({ items, onAskAi }: { items: PublicFaqItem[]; onAskAi: () =>
     <section className="container-rang py-20 lg:py-28">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <SectionHead eyebrow="FAQ" title="Часто задаваемые вопросы" />
+          <SectionHead title="Часто задаваемые вопросы" />
           <div className="mt-8 border border-border bg-card p-6">
             <p className="text-sm font-semibold">Не нашли ответ?</p>
             <button
@@ -583,7 +583,7 @@ export function Faq({ items, onAskAi }: { items: PublicFaqItem[]; onAskAi: () =>
               className="mt-4 inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent"
             >
               <Bot className="size-4" />
-              Спросить AI-помощника
+              Помощник РАНГ
             </button>
           </div>
         </div>
