@@ -14,7 +14,6 @@ import {
   HowTo,
   PremiseTypes,
   RentSection,
-  SaleSection,
   Tenants,
   Videos,
 } from "@/components/rang/Sections";
@@ -68,7 +67,6 @@ function Index() {
         <FreePremises filters={INITIAL_PROPERTY_FILTERS} onReset={resetFilters} properties={properties} />
         <ComingSoon properties={properties} />
         <RentSection />
-        <SaleSection />
         <Videos />
         <Tenants />
         <About />
