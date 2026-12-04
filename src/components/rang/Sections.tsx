@@ -27,6 +27,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
   ADDITIONAL_SERVICES,
   INITIAL_PROPERTY_FILTERS,
@@ -44,6 +45,7 @@ import { PersonalDataConsentField } from "@/components/rang/PersonalDataConsentF
 import { sendPublicRequest } from "@/lib/admin.functions";
 import { clearRequestIdempotencyKey, getOrCreateRequestIdempotencyKey } from "@/lib/request-idempotency";
 import aboutImage from "@/assets/object-ak153.jpg";
+import videoBaseDirections from "@/assets/video-base-directions.jpg";
 import videoWarehouse from "@/assets/type-warehouse.jpg";
 import videoTerritory from "@/assets/object-tolbuhina19.jpg";
 import videoCombined from "@/assets/type-combined.jpg";
@@ -396,7 +398,8 @@ export function Services() {
 }
 
 /* 11. Видеообзоры */
-const VIDEOS = [
+const VIDEOS: { title: string; image: string; src?: string }[] = [
+  { title: "Как добраться до базы", image: videoBaseDirections, src: "/kak-dobratsya-do-bazy.mp4" },
   { title: "Видеообзор склада 193,7 м²", image: videoWarehouse },
   { title: "Обзор территории АК 153А", image: videoTerritory },
   { title: "Офисно-складское помещение", image: videoCombined },
@@ -411,27 +414,49 @@ export function Videos() {
         subtitle="Видеообзоры помогут предварительно оценить помещение и территорию"
       />
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        {VIDEOS.map((v) => (
-          <button
-            key={v.title}
-            onClick={demo("Демо-режим: видеообзоры будут подключены в рабочей версии")}
-            className="media-zoom group relative isolate aspect-[16/10] overflow-hidden text-left"
-          >
-            <img
-              src={v.image}
-              alt={v.title}
-              loading="lazy"
-              className="absolute inset-0 -z-20 size-full object-cover"
-            />
-            <div className="absolute inset-0 -z-10 bg-graphite/45 transition-colors duration-500 group-hover:bg-primary/55" />
-            <span className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-primary-foreground/50 bg-primary-foreground/15 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
-              <Play className="size-6 text-primary-foreground" />
-            </span>
-            <span className="absolute inset-x-0 bottom-0 p-6 text-base font-semibold text-primary-foreground">
-              {v.title}
-            </span>
-          </button>
-        ))}
+        {VIDEOS.map((v) => {
+          const card = (
+            <button
+              key={v.title}
+              type="button"
+              onClick={v.src ? undefined : demo("Демо-режим: видеообзоры будут подключены в рабочей версии")}
+              className="media-zoom group relative isolate aspect-[16/10] overflow-hidden text-left"
+            >
+              <img
+                src={v.image}
+                alt={v.title}
+                loading="lazy"
+                className="absolute inset-0 -z-20 size-full object-cover"
+              />
+              <div className="absolute inset-0 -z-10 bg-graphite/45 transition-colors duration-500 group-hover:bg-primary/55" />
+              <span className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-primary-foreground/50 bg-primary-foreground/15 backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
+                <Play className="size-6 text-primary-foreground" />
+              </span>
+              <span className="absolute inset-x-0 bottom-0 p-6 text-base font-semibold text-primary-foreground">
+                {v.title}
+              </span>
+            </button>
+          );
+          return v.src ? (
+            <Dialog key={v.title}>
+              <DialogTrigger asChild>{card}</DialogTrigger>
+              <DialogContent className="w-11/12 max-w-4xl" aria-describedby={undefined}>
+                <DialogTitle className="pr-8">{v.title}</DialogTitle>
+                <video
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  poster={v.image}
+                  aria-label={v.title}
+                  className="aspect-video max-h-[70dvh] w-full bg-graphite"
+                >
+                  <source src={v.src} type="video/mp4" />
+                </video>
+              </DialogContent>
+            </Dialog>
+          ) : card;
+        })}
       </div>
     </section>
   );
