@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { openAsBlob } from "node:fs";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -64,9 +65,37 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+async function serveBaseDirectionsVideo(request: Request) {
+  const file = await openAsBlob(
+    import.meta.env.DEV ? "public/kak-dobratsya-do-bazy.mp4" : ".output/public/kak-dobratsya-do-bazy.mp4",
+    { type: "video/mp4" },
+  );
+  const headers = new Headers({ "content-type": file.type, "accept-ranges": "bytes" });
+  const range = request.method === "GET" && /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") ?? "");
+  if (range && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(0, file.size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), file.size - 1) : file.size - 1;
+    if (start > end) {
+      headers.set("content-range", `bytes */${file.size}`);
+      return new Response(null, { status: 416, headers });
+    }
+    headers.set("content-range", `bytes ${start}-${end}/${file.size}`);
+    headers.set("content-length", String(end - start + 1));
+    return new Response(file.slice(start, end + 1), { status: 206, headers });
+  }
+  headers.set("content-length", String(file.size));
+  return new Response(request.method === "HEAD" ? null : file, { headers });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if (
+        (request.method === "GET" || request.method === "HEAD") &&
+        new URL(request.url).pathname === "/media/kak-dobratsya-do-bazy.mp4"
+      ) {
+        return await serveBaseDirectionsVideo(request);
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return preventStaleHtml(await normalizeCatastrophicSsrResponse(response));

@@ -399,7 +399,7 @@ export function Services() {
 
 /* 11. Видеообзоры */
 const VIDEOS: { title: string; image: string; src?: string }[] = [
-  { title: "Как добраться до базы", image: videoBaseDirections, src: "/kak-dobratsya-do-bazy.mp4" },
+  { title: "Как добраться до базы", image: videoBaseDirections, src: "/media/kak-dobratsya-do-bazy.mp4" },
   { title: "Видеообзор склада 193,7 м²", image: videoWarehouse },
   { title: "Обзор территории АК 153А", image: videoTerritory },
   { title: "Офисно-складское помещение", image: videoCombined },
