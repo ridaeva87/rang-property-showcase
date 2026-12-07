@@ -3,6 +3,8 @@ import { Heart, Menu, X, UserRound } from "lucide-react";
 import { NAV } from "@/data/rang";
 import { useFavorites } from "@/hooks/use-favorites";
 
+const HEADER_NAV = NAV.filter((item) => item.href !== "/businesses");
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +36,7 @@ export function Header() {
         </a>
 
         <nav className="hidden items-center gap-4 min-[1900px]:flex">
-          {NAV.map((item) => (
+          {HEADER_NAV.map((item) => (
             <a
               key={item.label}
               href={item.href}
@@ -85,7 +87,7 @@ export function Header() {
           className="animate-fade-in border-t border-border bg-background min-[1900px]:hidden"
         >
           <nav className="container-rang flex flex-col py-3">
-            {NAV.map((item) => (
+            {HEADER_NAV.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
