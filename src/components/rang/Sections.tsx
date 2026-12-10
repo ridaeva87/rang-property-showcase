@@ -41,6 +41,7 @@ import { filterProperties, hasActivePropertyFilters } from "@/lib/properties";
 import { propertyCatalogUrl } from "@/lib/property-search";
 import { PropertyCard } from "@/components/rang/PropertyCard";
 import { ResponsiveImage } from "@/components/rang/ResponsiveImage";
+import { ResidentCards } from "@/components/rang/ResidentCards";
 import { PersonalDataConsentField } from "@/components/rang/PersonalDataConsentField";
 import { sendPublicRequest } from "@/lib/admin.functions";
 import { clearRequestIdempotencyKey, getOrCreateRequestIdempotencyKey } from "@/lib/request-idempotency";
@@ -462,30 +463,7 @@ export function Videos() {
   );
 }
 
-/* 12. Бизнесы арендаторов */
-const TENANTS = [
-  {
-    name: "Автосервис",
-    category: "Услуги для автомобилей",
-    text: "Ремонт и обслуживание автомобилей на территории объекта.",
-  },
-  {
-    name: "Мебельное производство",
-    category: "Производство",
-    text: "Изготовление мебели на заказ в собственном цехе.",
-  },
-  {
-    name: "Логистическая компания",
-    category: "Логистика",
-    text: "Складская обработка и доставка грузов.",
-  },
-  {
-    name: "Оптовая компания",
-    category: "Оптовая торговля",
-    text: "Складские остатки и отгрузка партий товара.",
-  },
-];
-
+/* 12. Наши резиденты */
 export function Tenants() {
   return (
     <section id="tenants" className="bg-surface py-20 lg:py-28">
@@ -494,29 +472,7 @@ export function Tenants() {
           title="Наши резиденты"
           subtitle="Сотрудничеством с которыми мы особо гордимся"
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {TENANTS.map((t) => (
-            <article
-              key={t.name}
-              className="card-lift flex flex-col border border-border bg-background p-6"
-            >
-              <div className="flex size-14 items-center justify-center border border-border bg-surface font-display text-lg font-bold text-primary">
-                {t.name.slice(0, 2).toUpperCase()}
-              </div>
-              <p className="mt-5 text-[0.7rem] font-semibold tracking-[0.12em] text-accent uppercase">
-                {t.category}
-              </p>
-              <h3 className="mt-2 text-lg font-semibold">{t.name}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted-foreground">{t.text}</p>
-              <button
-                onClick={demo("Демо-режим: страница арендатора появится в рабочей версии")}
-                className="mt-5 w-fit text-sm font-semibold text-primary"
-              >
-                Подробнее →
-              </button>
-            </article>
-          ))}
-        </div>
+        <ResidentCards />
       </div>
     </section>
   );
