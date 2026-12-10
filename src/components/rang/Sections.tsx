@@ -491,9 +491,8 @@ export function Tenants() {
     <section id="tenants" className="bg-surface py-20 lg:py-28">
       <div className="container-rang">
         <SectionHead
-          eyebrow="Арендаторам"
-          title="Бизнесы наших арендаторов"
-          subtitle="Компании, которые работают на наших площадках"
+          title="Наши резиденты"
+          subtitle="Сотрудничеством с которыми мы особо гордимся"
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {TENANTS.map((t) => (
