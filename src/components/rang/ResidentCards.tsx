@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -82,49 +82,53 @@ export function ResidentCards() {
         <CarouselNext type="button" aria-label="Следующая карточка" className="static size-11 translate-y-0 rounded-none" />
       </div>
       <CarouselContent className="[touch-action:pan-y_pinch-zoom]">
-        {RESIDENTS.map((resident, index) => (
-          <CarouselItem key={resident.title} className="basis-[84%] sm:basis-1/2 lg:basis-1/3">
-            <button
-              id={`resident-card-${index}`}
-              type="button"
-              aria-expanded={expanded === index}
-              aria-controls={`resident-description-${index}`}
-              onClick={() => setExpanded(expanded === index ? null : index)}
-              className="group flex h-full w-full flex-col border border-border bg-background text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary aria-expanded:border-primary"
-            >
-              <img
-                src={resident.image}
-                alt={resident.alt}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/10] w-full object-cover"
-              />
-              <span className="flex w-full flex-1 items-start justify-between gap-3 p-4 text-base font-semibold sm:p-5 sm:text-lg">
-                {resident.title}
-                <ChevronDown aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary transition-transform group-aria-expanded:rotate-180" />
-              </span>
-            </button>
-          </CarouselItem>
-        ))}
+        {RESIDENTS.map(({ title, image, alt, description }, index) => {
+          const isExpanded = expanded === index;
+
+          return (
+            <CarouselItem key={title} className="basis-[84%] sm:basis-1/2 lg:basis-1/3">
+              <article className="relative isolate aspect-[4/5] min-h-72 overflow-hidden border border-border bg-graphite text-white">
+                <img src={image} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent transition-colors motion-reduce:transition-none ${isExpanded ? "bg-black/65" : ""}`}
+                />
+                <div className="absolute inset-x-0 bottom-0 flex max-h-full flex-col gap-3 p-4 sm:p-5">
+                  <button
+                    id={`resident-card-${index}`}
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={`resident-description-${index}`}
+                    onClick={() => setExpanded(isExpanded ? null : index)}
+                    className="flex w-full shrink-0 items-center justify-between gap-3 text-left text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-lg"
+                  >
+                    {title}
+                    <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-primary">
+                      {isExpanded ? <Minus className="size-5" /> : <Plus className="size-5" />}
+                    </span>
+                  </button>
+                  <div
+                    id={`resident-description-${index}`}
+                    role="region"
+                    aria-labelledby={`resident-card-${index}`}
+                    hidden={!isExpanded}
+                    tabIndex={isExpanded ? 0 : undefined}
+                    className="min-h-0 overflow-y-auto pr-1 text-sm leading-relaxed text-white/95 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+                  >
+                    {typeof description === "string" ? (
+                      <p>{description}</p>
+                    ) : (
+                      <ul className="list-disc space-y-1 pl-5">
+                        {description.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </CarouselItem>
+          );
+        })}
       </CarouselContent>
-      {RESIDENTS.map(({ title, description }, index) => (
-        <section
-          key={title}
-          id={`resident-description-${index}`}
-          aria-labelledby={`resident-details-heading-${index}`}
-          hidden={expanded !== index}
-          className="mt-4 border border-border bg-background p-5 sm:p-7"
-        >
-          <h3 id={`resident-details-heading-${index}`} className="text-lg font-semibold">{title}</h3>
-          {typeof description === "string" ? (
-            <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
-          ) : (
-            <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-muted-foreground">
-              {description.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          )}
-        </section>
-      ))}
       <details className="mt-4 text-xs text-muted-foreground">
         <summary className="w-fit cursor-pointer">Источники иллюстративных фотографий</summary>
         <ul className="mt-2 space-y-1">
