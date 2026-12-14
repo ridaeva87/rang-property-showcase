@@ -7,12 +7,12 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import computerRepair from "@/assets/residents/computer-repair.jpg";
-import interior from "@/assets/residents/interior.jpg";
-import valves from "@/assets/residents/valves.jpg";
-import security from "@/assets/residents/security.jpg";
-import filtration from "@/assets/residents/filtration.jpg";
-import headlights from "@/assets/residents/headlights.jpg";
+import computerRepair from "@/assets/residents/computer-repair.png";
+import interior from "@/assets/residents/interior.png";
+import valves from "@/assets/residents/valves.png";
+import security from "@/assets/residents/security.png";
+import filtration from "@/assets/residents/filtration.png";
+import headlights from "@/assets/residents/headlights.png";
 
 const RESIDENTS = [
   {
@@ -27,49 +27,42 @@ const RESIDENTS = [
       "Установка видеонаблюдения;",
       "Автоматизация бизнес-процессов.",
     ],
-    credit: ["Computer repair in progress.jpg", "Vintechcomputerservices", "CC BY-SA 4.0", "licenses/by-sa/4.0"],
   },
   {
     title: "Услуги центра интерьерных решений",
     image: interior,
-    alt: "Краска, кисти и валик для интерьерных работ",
+    alt: "Руки с образцами цветов для интерьера",
     description: "Аренда профоборудования для ремонта, интерьерные краски, услуги дизайнерского ремонта",
-    credit: ["Indoor painting supplies (30185142347).jpg", "David Mulder", "CC BY-SA 2.0", "licenses/by-sa/2.0"],
   },
   {
     title: "Завод трубопроводной арматуры",
     image: valves,
-    alt: "Трубопроводная арматура на промышленном оборудовании",
+    alt: "Руки на маховике трубопроводной арматуры",
     description: "Предприятие с производством непрерывного цикла, осуществляющее производство и поставку запорной арматуры под собственной торговой маркой",
-    credit: ["Close view of pipes and valves on a machine in an industrial setting.jpg", "Shixart1985", "CC BY 2.0", "licenses/by/2.0"],
   },
   {
     title: "Лидер российского рынка систем безопасности",
     image: security,
-    alt: "Камеры видеонаблюдения на здании",
+    alt: "Рука и символ защиты на фоне серверов",
     description: "Компания, создающая инженерные решения в сфере безопасности, надёжность которых подтверждена годами практики и сотнями реализованных проектов. Охватывают проектирование комплексных систем: видеонаблюдения, СКУД, автоматической пожарной сигнализации, газового и порошкового пожаротушения, оповещения, инженерной защиты периметра, а также их интеграцию с IT-инфраструктурой и системами диспетчеризации. Углублённая проектная практика позволила команде создать собственный бренд",
-    credit: ["Closed-circuit television (CCTV) cameras.jpg", "Fourhazzy", "CC0 1.0", "publicdomain/zero/1.0"],
   },
   {
     title: "Многолетний лидер российского рынка фильтрации",
     image: filtration,
-    alt: "Складчатый и угольный воздушные фильтры",
+    alt: "Мастер держит фильтр в руках",
     description: "Лауреат национальной премии Бренд Года в России 2025, поставщики высококачественных иностранных брендов, создатели собственной торговой марки фильтров, в основе которой лежит сочетание итальянской технологии и мощного российского производства",
-    credit: ["Rectangular air purifier HEPA filter & activated carbon filter.jpg", "Home Air Quality Guides", "CC BY-SA 2.0", "licenses/by-sa/2.0", "https://homeairguides.com/"],
   },
   {
     title: "Профессиональный центр установки автосвета",
     image: headlights,
-    alt: "Светодиодные модули автомобильной фары",
+    alt: "Руки мастера над автомобильной фарой",
     description: "Один из крупнейших центров в Республике Татарстан. Занимаются продажей и установкой светодиодных bi led линз и ремонтом фар",
-    credit: ["LED Headlamp inside.jpg", "Cschirp", "CC BY-SA 3.0", "licenses/by-sa/3.0"],
   },
 ] satisfies {
   title: string;
   image: string;
   alt: string;
   description: string | string[];
-  credit: [file: string, author: string, license: string, licensePath: string, authorUrl?: string];
 }[];
 
 export function ResidentCards() {
@@ -88,7 +81,7 @@ export function ResidentCards() {
           return (
             <CarouselItem key={title} className="basis-[84%] sm:basis-1/2 lg:basis-1/3">
               <article className="relative isolate aspect-[4/5] min-h-72 overflow-hidden border border-border bg-graphite text-white">
-                <img src={image} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+                <img src={image} alt={alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-contain object-top" />
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent transition-colors motion-reduce:transition-none ${isExpanded ? "bg-black/65" : ""}`}
@@ -129,21 +122,6 @@ export function ResidentCards() {
           );
         })}
       </CarouselContent>
-      <details className="mt-4 text-xs text-muted-foreground">
-        <summary className="w-fit cursor-pointer">Источники иллюстративных фотографий</summary>
-        <ul className="mt-2 space-y-1">
-          {RESIDENTS.map(({ title, credit: [file, author, license, licensePath, authorUrl] }) => (
-            <li key={file}>
-              {title}: {authorUrl ? <a className="underline" href={authorUrl}>{author}</a> : author}
-              {" · "}
-              <a className="underline" href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(" ", "_"))}`}>оригинал</a>
-              {" · "}
-              <a className="underline" href={`https://creativecommons.org/${licensePath}/`}>{license}</a>
-              {" · уменьшено, в карточке кадрировано"}
-            </li>
-          ))}
-        </ul>
-      </details>
     </Carousel>
   );
 }
