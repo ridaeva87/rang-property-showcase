@@ -1,22 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { FAQ } from "@/data/rang";
-import { FAQ_MANAGE_PERMISSION, faqItemInputSchema, mergePublishedFaq, moveFaqOrder } from "./faq";
+import { FAQ_MANAGE_PERMISSION, faqItemInputSchema, moveFaqOrder } from "./faq";
 import { hasPermission } from "@/server/requests/access";
 
 describe("FAQ management", () => {
-  it("keeps the existing questions available and avoids duplicates during gradual transfer", () => {
-    const firstLegacy = FAQ[0]!;
-    const stored = [{
-      id: "stored-1",
-      question: firstLegacy.q,
-      answer: "Подтверждённый ответ",
-      category: "Аренда",
-      displayOrder: 0,
-    }];
-    const result = mergePublishedFaq(stored);
-    expect(result.filter((item) => item.question === firstLegacy.q)).toHaveLength(1);
-    expect(result).toHaveLength(FAQ.length);
-    expect(result.some((item) => item.legacy)).toBe(true);
+  it("preserves internal line breaks in FAQ answers", () => {
+    const answer = "Строка 1\nСтрока 2\nСтрока 3";
+    const result = faqItemInputSchema.parse({
+      question: "Вопрос?",
+      answer,
+      category: "Общие вопросы",
+      publicationStatus: "published",
+    });
+    expect(result.answer).toBe(answer);
   });
 
   it("changes order without losing FAQ entries", () => {

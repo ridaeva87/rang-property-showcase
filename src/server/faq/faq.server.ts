@@ -3,11 +3,11 @@ import { eq, sql } from "drizzle-orm";
 import { getDatabase } from "@/server/db/client";
 import * as schema from "@/server/db/schema";
 import { requirePermission } from "@/server/portal/portal.server";
-import { FAQ_MANAGE_PERMISSION, mergePublishedFaq, moveFaqOrder } from "@/lib/faq";
+import { FAQ_MANAGE_PERMISSION, moveFaqOrder, type PublicFaqItem } from "@/lib/faq";
 
-export async function listPublicFaq() {
+export async function listPublicFaq(): Promise<PublicFaqItem[]> {
   const db = getDatabase();
-  const stored = await db
+  return db
     .select({
       id: schema.faqItems.id,
       question: schema.faqItems.question,
@@ -18,7 +18,6 @@ export async function listPublicFaq() {
     .from(schema.faqItems)
     .where(eq(schema.faqItems.publicationStatus, "published"))
     .orderBy(schema.faqItems.displayOrder, schema.faqItems.createdAt);
-  return mergePublishedFaq(stored);
 }
 
 export async function listFaqAdmin() {

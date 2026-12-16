@@ -577,7 +577,7 @@ export function Faq({ items, onAskAi }: { items: PublicFaqItem[]; onAskAi: () =>
                     <AccordionTrigger className="py-5 text-left text-base font-semibold hover:no-underline">
                       {item.question}
                     </AccordionTrigger>
-                    <AccordionContent className="pb-5 text-sm text-muted-foreground">
+                    <AccordionContent className="whitespace-pre-wrap pb-5 text-sm text-muted-foreground">
                       {item.answer}
                     </AccordionContent>
                   </AccordionItem>
