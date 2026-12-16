@@ -514,7 +514,7 @@ export function About() {
             href="/about"
             className="mt-10 border border-border px-6 py-3.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
           >
-            История компании
+            О компании
           </a>
         </div>
       </div>
