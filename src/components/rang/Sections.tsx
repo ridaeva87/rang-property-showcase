@@ -591,32 +591,6 @@ export function Faq({ items, onAskAi }: { items: PublicFaqItem[]; onAskAi: () =>
   );
 }
 
-/* Переход к существующему AI-помощнику */
-export function AiTransition({ onOpen }: { onOpen: () => void }) {
-  return (
-    <section id="ai-assistant" className="bg-navy py-16 lg:py-20">
-      <div className="container-rang flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-2xl">
-          <p className="eyebrow">Помощник Ранг</p>
-          <h2 className="mt-3 text-3xl font-semibold text-primary-foreground sm:text-4xl">
-            Поможем сориентироваться в помещениях
-          </h2>
-          <p className="mt-4 text-sm text-primary-foreground/70 sm:text-base">
-            Помощник использует актуальный каталог и подтверждённые данные РАНГ о помещениях и услугах.
-          </p>
-        </div>
-        <button
-          onClick={onOpen}
-          className="inline-flex w-fit items-center gap-2 bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground"
-        >
-          <Bot className="size-4" />
-          Открыть помощника
-        </button>
-      </div>
-    </section>
-  );
-}
-
 /* 17. CTA */
 export function CtaForm() {
   const [sending, setSending] = useState(false);
@@ -755,7 +729,7 @@ export function Contacts({ objects }: { objects: PropertyObject[] }) {
           <div className="bg-background p-6">
             <p className="eyebrow">Объекты компании</p>
             <ul className="mt-3 space-y-2 text-sm">
-              {objects.map((o) => (
+              {objects.filter((o) => o.name !== "ЖК Толбухина 15/2").map((o) => (
                 <li key={o.name} className="flex items-start gap-2">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-accent" />
                   <span>

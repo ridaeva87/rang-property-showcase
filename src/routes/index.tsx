@@ -9,7 +9,6 @@ import {
   Contacts,
   CtaForm,
   Faq,
-  AiTransition,
   FreePremises,
   HowTo,
   PremiseTypes,
@@ -72,7 +71,6 @@ function Index() {
         <About />
         <HowTo />
         <Faq items={faq} onAskAi={() => setChatOpen(true)} />
-        <AiTransition onOpen={() => setChatOpen(true)} />
         <CtaForm />
         <Contacts objects={objects} />
       </main>
