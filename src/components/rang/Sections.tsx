@@ -742,18 +742,15 @@ export function Contacts({ objects }: { objects: PropertyObject[] }) {
           <div className="bg-background p-6">
             <p className="eyebrow">Связь</p>
             <p className="mt-3 flex items-center gap-2 text-base font-semibold">
-              <Phone className="size-4 text-accent" /> +7 (000) 000-00-00
+              <Phone className="size-4 text-accent" /> <a href="tel:+79172268199">+7 (917) 226-81-99</a>
             </p>
             <p className="mt-2 flex items-center gap-2 text-base font-semibold">
-              <Mail className="size-4 text-accent" /> info@example.ru
-            </p>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Контактные данные — заглушки, будут заменены реальными.
+              <Mail className="size-4 text-accent" /> <a href="mailto:zazorna@mail.ru">zazorna@mail.ru</a>
             </p>
           </div>
           <div className="bg-background p-6">
             <p className="eyebrow">Режим работы</p>
-            <p className="mt-3 text-sm">Пн–Пт: 09:00–18:00</p>
+            <p className="mt-3 text-sm">Пн–Пт: 08:00–17:00</p>
             <p className="text-sm text-muted-foreground">Сб–Вс: по договорённости</p>
           </div>
         </div>
