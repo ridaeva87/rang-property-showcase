@@ -745,7 +745,7 @@ export function Contacts({ objects }: { objects: PropertyObject[] }) {
               <Phone className="size-4 text-accent" /> <a href="tel:+79172268199">+7 (917) 226-81-99</a>
             </p>
             <p className="mt-2 flex items-center gap-2 text-base font-semibold">
-              <Mail className="size-4 text-accent" /> <a href="mailto:zazorna@mail.ru">zazorna@mail.ru</a>
+              <Mail className="size-4 text-accent" /> <a href="mailto:zaorang@mail.ru">zaorang@mail.ru</a>
             </p>
           </div>
           <div className="bg-background p-6">
