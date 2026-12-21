@@ -63,8 +63,10 @@ function Index() {
           objects={objects}
         />
         <PremiseTypes properties={properties} />
-        <FreePremises filters={INITIAL_PROPERTY_FILTERS} onReset={resetFilters} properties={properties} />
-        <ComingSoon properties={properties} />
+        <div className="container-rang grid items-start gap-6 py-8 lg:grid-cols-2 lg:gap-8 lg:py-12">
+          <FreePremises filters={INITIAL_PROPERTY_FILTERS} onReset={resetFilters} properties={properties} />
+          <ComingSoon properties={properties} />
+        </div>
         <RentSection />
         <Videos />
         <Tenants />

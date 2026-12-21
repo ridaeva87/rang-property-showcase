@@ -104,8 +104,8 @@ export function FreePremises({
   const isFiltered = hasActivePropertyFilters(filters);
 
   return (
-    <section id="free" className="container-rang py-20 lg:py-28">
-      <div className="flex flex-wrap items-end justify-between gap-6">
+    <section id="free" className="min-w-0 p-3 sm:p-5">
+      <div className="flex flex-col items-start gap-3">
         <SectionHead
           title="Свободные помещения"
           subtitle="Доступные для аренды"
@@ -131,13 +131,13 @@ export function FreePremises({
         </div>
       )}
 
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
         {premises.map((property) => (
           <PropertyCard key={property.id} property={property} />
         ))}
       </div>
       {premises.length === 0 && (
-        <div className="mt-12 border border-border bg-card p-8 text-center sm:p-12">
+        <div className="mt-6 border border-border bg-card p-8 text-center sm:p-12">
           <h3 className="text-xl font-semibold">Подходящих помещений пока нет</h3>
           <p className="mt-3 text-sm text-muted-foreground">
             Измените параметры подбора или посмотрите все доступные варианты.
@@ -159,9 +159,9 @@ export function ComingSoon({ properties }: { properties: Property[] }) {
   const comingSoon = properties.filter((property) => property.status === "Скоро освободится");
 
   return (
-    <section className="bg-graphite py-20 lg:py-28">
-      <div className="container-rang">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+    <section className="min-w-0 bg-graphite p-3 sm:p-5">
+      <div>
+        <div className="flex flex-col items-start gap-3">
           <SectionHead
             title="Скоро освободятся"
             subtitle="Успейте забронировать: освобождение в ближайшее время"
@@ -178,7 +178,7 @@ export function ComingSoon({ properties }: { properties: Property[] }) {
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
           {comingSoon.map((property) => (
             <PropertyCard key={property.id} property={property} dark />
           ))}

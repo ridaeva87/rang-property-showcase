@@ -105,7 +105,7 @@ export function Hero({
                 className="h-12 w-full border border-input bg-background px-3 text-sm text-foreground outline-none focus:border-accent"
               >
                 <option value="">Все объекты</option>
-                {objects.map((o) => (
+                {objects.filter((o) => o.name !== "ЖК Толбухина 15/2").map((o) => (
                   <option key={o.id} value={o.id}>
                     {formatObjectFilterLabel(o)}
                   </option>
