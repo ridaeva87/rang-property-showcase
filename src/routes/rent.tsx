@@ -53,7 +53,7 @@ function RentPage() {
         <PageIntro
           eyebrow="Аренда"
           title="Помещения для задач вашего бизнеса"
-          description={description}
+          description="Долгосрочная и краткосрочная аренда офисов, складов и других коммерческих помещений компании РАНГ в Казани."
         />
 
         <section className="bg-primary py-16 lg:py-24">

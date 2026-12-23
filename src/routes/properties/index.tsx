@@ -35,9 +35,9 @@ function PropertiesPage() {
       <main className="pt-20">
         <section className="container-rang py-16 lg:py-24">
           <p className="eyebrow">Каталог</p>
-          <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Коммерческие помещения</h1>
+          <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Коммерческие помещения РАНГ</h1>
           <p className="mt-5 max-w-2xl text-muted-foreground">
-            Единый каталог доступных и скоро освобождающихся помещений компании «Ранг».
+            Единый каталог доступных и скоро освобождающихся помещений компании РАНГ.
           </p>
           <div className="mt-10">
             <PropertyFilters
