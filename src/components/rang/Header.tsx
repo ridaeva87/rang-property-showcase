@@ -3,7 +3,9 @@ import { Heart, Menu, X, UserRound } from "lucide-react";
 import { NAV } from "@/data/rang";
 import { useFavorites } from "@/hooks/use-favorites";
 
-const HEADER_NAV = NAV.filter((item) => item.href !== "/businesses");
+const HEADER_NAV = NAV.map((item) =>
+  item.href === "/businesses" ? { ...item, label: "Бизнесы наших арендаторов" } : item,
+);
 
 export function Header() {
   const [open, setOpen] = useState(false);
