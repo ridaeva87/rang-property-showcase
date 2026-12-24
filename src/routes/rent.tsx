@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CalendarRange, Clock, FileText, Search, Warehouse } from "lucide-react";
 import { Footer } from "@/components/rang/Footer";
 import { Header } from "@/components/rang/Header";
-import { PageIntro, RequestIntegrationNotice } from "@/components/rang/CompanySections";
+import { PageIntro } from "@/components/rang/CompanySections";
+import { CtaForm } from "@/components/rang/Sections";
 import { PROPERTY_TYPES } from "@/data/rang";
 import { loadPageSeo } from "@/lib/seo.functions";
 import { buildSeoHead } from "@/lib/seo";
@@ -102,18 +103,16 @@ function RentPage() {
                 </article>
               ))}
             </div>
-            <div className="mt-12 grid gap-6 lg:grid-cols-2">
-              <div className="border border-border bg-card p-6 sm:p-8">
-                <h3 className="text-xl font-semibold">Условия и дополнительные расходы</h3>
-                <p className="mt-4 text-sm text-muted-foreground">
-                  Подтверждённые ставки и коммунальные расходы отображаются отдельно в карточке
-                  помещения. Остальные условия зависят от выбранного помещения и договора.
-                </p>
-              </div>
-              <RequestIntegrationNotice source="rent" subject="Записаться на просмотр или уточнить условия" />
+            <div className="mt-12 border border-border bg-card p-6 sm:p-8">
+              <h3 className="text-xl font-semibold">Условия и дополнительные расходы</h3>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Подтверждённые ставки и коммунальные расходы отображаются отдельно в карточке
+                помещения. Остальные условия зависят от выбранного помещения и договора.
+              </p>
             </div>
           </div>
         </section>
+        <CtaForm placement="rent" />
       </main>
       <Footer />
     </div>

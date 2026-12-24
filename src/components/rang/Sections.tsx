@@ -592,7 +592,29 @@ export function Faq({ items, onAskAi }: { items: PublicFaqItem[]; onAskAi: () =>
 }
 
 /* 17. CTA */
-export function CtaForm() {
+type CtaPlacement = "homepage" | "rent";
+
+export function buildPremiseSelectionRequest(
+  data: FormData,
+  personalDataConsent: boolean,
+  idempotencyKey: string,
+  placement: CtaPlacement,
+) {
+  const premiseType = String(data.get("premiseType") || "");
+  const area = String(data.get("area") || "").trim();
+  const comment = String(data.get("comment") || "").trim();
+  return {
+    idempotencyKey,
+    source: "rent" as const,
+    subject: placement === "rent" ? "Записаться на просмотр или уточнить условия" : "Подбор помещения",
+    name: String(data.get("name") || ""),
+    phone: String(data.get("phone") || ""),
+    personalDataConsent,
+    message: [`Тип помещения: ${premiseType}`, area ? `Желаемая площадь: ${area} м²` : "", comment].filter(Boolean).join("\n"),
+  };
+}
+
+export function CtaForm({ placement = "homepage" }: { placement?: CtaPlacement }) {
   const [sending, setSending] = useState(false);
   const [personalDataConsent, setPersonalDataConsent] = useState(false);
   const sendingRef = useRef(false);
@@ -601,23 +623,14 @@ export function CtaForm() {
     if (sendingRef.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    const scope = "public:homepage:premise-selection";
+    const scope = `public:${placement}:premise-selection`;
     const idempotencyKey = getOrCreateRequestIdempotencyKey(scope);
     sendingRef.current = true;
     setSending(true);
     try {
-      const premiseType = String(data.get("premiseType") || "");
-      const area = String(data.get("area") || "").trim();
-      const comment = String(data.get("comment") || "").trim();
-      await sendPublicRequest({ data: {
-        idempotencyKey,
-        source: "rent",
-        subject: "Подбор помещения",
-        name: String(data.get("name") || ""),
-        phone: String(data.get("phone") || ""),
-        personalDataConsent,
-        message: [`Тип помещения: ${premiseType}`, area ? `Желаемая площадь: ${area} м²` : "", comment].filter(Boolean).join("\n"),
-      } });
+      await sendPublicRequest({
+        data: buildPremiseSelectionRequest(data, personalDataConsent, idempotencyKey, placement),
+      });
       clearRequestIdempotencyKey(scope, idempotencyKey);
       form.reset();
       setPersonalDataConsent(false);
@@ -630,7 +643,7 @@ export function CtaForm() {
     }
   }
   return (
-    <section id="cta" className="bg-primary py-20 lg:py-28">
+    <section id={placement === "rent" ? "request" : "cta"} className="bg-primary py-20 lg:py-28">
       <div className="container-rang grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <SectionHead
           eyebrow="Заявка"
